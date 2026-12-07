@@ -7,6 +7,7 @@ import {
   resetAndSeedData,
 } from '../config/db.js';
 import { emitDbUpdate, getFullState, getTraceHistory, pushTrace } from '../services/stateService.js';
+import { executeRawMongoQuery } from '../services/nosqlConsoleService.js';
 
 function isPlainObject(val) {
   return typeof val === 'object' && val !== null && !Array.isArray(val);
@@ -1326,6 +1327,44 @@ export function createApiRouter(io) {
     const mongoDb = getMongoDb();
     if (!mongoDb) {
       return res.status(503).json({ error: 'Database MongoDB belum terhubung.' });
+    }
+
+    // Mode Manual (MQL / Shell bebas seperti db.property_details.find(...))
+    if (req.body?.mode === 'raw' || (typeof req.body?.query === 'string' && req.body.query.trim())) {
+      const rawQuery = String(req.body?.query || '');
+      try {
+        const t0 = performance.now();
+        const rawRes = await executeRawMongoQuery(mongoDb, rawQuery);
+        const durationMs = Math.round((performance.now() - t0) * 10) / 10;
+
+        const trace = makeTrace('CONSOLE_NOSQL_RAW', `Query Console: ${rawRes.opLabel}`, [
+          {
+            step: 1,
+            engine: 'MongoDB',
+            operation: rawQuery.trim().length > 140 ? `${rawQuery.trim().slice(0, 140)}...` : rawQuery.trim(),
+            detail: rawRes.summary,
+            durationMs,
+            status: 'ok',
+          },
+        ]);
+
+        const payload = await emitDbUpdate(io, { latestTrace: trace });
+
+        return res.json({
+          ok: true,
+          engine: 'MongoDB',
+          mode: 'raw',
+          query: rawQuery,
+          collection: rawRes.collection,
+          operation: rawRes.operation,
+          durationMs,
+          summary: rawRes.summary,
+          data: rawRes.data,
+          state: payload,
+        });
+      } catch (err) {
+        return res.status(400).json({ error: err.message || 'Gagal mengeksekusi query MQL manual.' });
+      }
     }
 
     const collectionName = String(req.body?.collection || 'property_details').trim();

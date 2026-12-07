@@ -96,7 +96,7 @@ npm run dev
 - `PATCH /api/bookings/:id/status` — Pelunasan (`settle`) atau pembatalan (`cancel`) booking.
 - `DELETE /api/bookings/:id` — Hapus permanen booking & payment di MySQL (+ kembalikan stok kamar) + log MongoDB.
 - `POST /api/query/sql` — Eksekusi langsung query SQL MySQL dari halaman Query Console.
-- `POST /api/query/nosql` — Eksekusi langsung operasi NoSQL MongoDB (`find`, `aggregate`, `insertOne`, `updateOne`, `deleteOne`, dll.) dari halaman Query Console.
+- `POST /api/query/nosql` — Eksekusi langsung query NoSQL MongoDB dari halaman Query Console, baik secara **Manual (MQL / Shell)** (`db.property_details.find(...)`, `aggregate`, `insertOne`, `updateOne`, `deleteOne`, `show collections`, dll.) maupun **Form Terstruktur**.
 - `POST /api/reset` — Kembalikan seluruh database MySQL & MongoDB ke data awal.
 
 ## Skenario Demo Interaktif di Web UI
@@ -104,4 +104,4 @@ npm run dev
 1. **Katalog Kos (Data Stitching & Filter Gabungan):** Filter properti berdasarkan kota, fasilitas, atau `pet_allowed`, serta tambah/edit/hapus properti kos lintas database. Panel kanan **Status DB** dapat digeser (*drag*) ke kanan hingga hilang penuh atau dibuka kembali dari tepi kanan / tombol **Status DB** di header.
 2. **Booking & Pembayaran (ACID Transaction + NoSQL Log):** Klik **Book Kamar** pada katalog lalu buka tab **Booking** untuk melakukan **Bayar (Settlement)**, **Batalkan**, atau **Hapus** serta melihat perubahan tabel SQL dan log MongoDB secara real-time.
 3. **Atribut NoSQL:** Tambahkan fasilitas baru atau field aturan rumah dinamis di MongoDB dengan `0` query MySQL.
-4. **Query Console (SQL & NoSQL):** Buka menu **Query Console** di bar atas untuk menuliskan dan mengeksekusi query MySQL dan operasi MongoDB secara langsung dengan pratinjau hasil Tabel/JSON serta sinkronisasi langsung ke panel Status DB.
+4. **Query Console (SQL & NoSQL):** Buka menu **Query Console** di bar atas untuk menuliskan dan mengeksekusi query MySQL dan MongoDB secara manual penuh (gaya *mongosh* / MQL atau SQL langsung) maupun via Form Terstruktur, lengkap dengan pratinjau hasil Tabel/JSON.
