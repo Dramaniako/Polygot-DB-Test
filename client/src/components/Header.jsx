@@ -5,6 +5,7 @@ import {
   ReceiptText,
   SlidersHorizontal,
   Terminal,
+  Network,
   RefreshCw,
   RotateCcw,
   PanelRightClose,
@@ -33,6 +34,7 @@ export default function Header({
     { id: 'bookings', label: 'Booking', icon: ReceiptText, badge: pendingCount > 0 ? pendingCount : null },
     { id: 'nosql', label: 'Atribut NoSQL', icon: SlidersHorizontal },
     { id: 'query', label: 'Query Console', icon: Terminal },
+    { id: 'diagrams', label: 'Diagram Skema', icon: Network },
   ];
 
   return (

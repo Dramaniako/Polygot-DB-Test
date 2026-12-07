@@ -4,6 +4,7 @@ import PropertyCard from './PropertyCard';
 import BookingsList from './BookingsList';
 import NoSqlEditor from './NoSqlEditor';
 import QueryConsole from './QueryConsole';
+import SchemaDiagrams from './SchemaDiagrams';
 
 export default function LeftPanel({
   activeTab,
@@ -172,6 +173,18 @@ export default function LeftPanel({
           )}
 
           {activeTab === 'query' && <QueryConsole onQueryExecuted={onQueryExecuted} />}
+
+          {activeTab === 'diagrams' && (
+            <>
+              <div>
+                <h1 className="text-base font-bold text-slate-900">Diagram Skema Basis Data</h1>
+                <p className="text-xs text-slate-500">
+                  Visualisasi arsitektur Polyglot Persistence, pemetaan engine SQL vs NoSQL, ERD MySQL, dan struktur dokumen MongoDB (BAB 2).
+                </p>
+              </div>
+              <SchemaDiagrams />
+            </>
+          )}
         </div>
       </div>
     </section>
