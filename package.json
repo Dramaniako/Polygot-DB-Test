@@ -1,0 +1,17 @@
+{
+  "name": "kosmo-polyglot-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KOSMO — Platform Booking Kos & Properti Sewa (Polyglot Persistence: MySQL + MongoDB) dengan Live Database State & Sync Visualizer",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server start\" \"npm --prefix client run preview\"",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "demo:merge": "node server/src/scripts/mergePolyglotData.js",
+    "demo:crud": "node server/src/scripts/crudPolyglotDemo.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
